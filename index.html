@@ -1,495 +1,847 @@
+
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Levin Mwange — Software Developer</title>
-    <link
-      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Space+Mono&display=swap"
-      rel="stylesheet"
-    />
-    <style></style>
-  </head>
-  <body>
-    <!-- NAVBAR -->
-    <nav class="navbar" id="navbar">
-      <a href="#home" class="logo">LM<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#portfolio">Work</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-      </ul>
-      <div class="hamburger" id="hamburger">
-        <span></span><span></span><span></span>
-      </div>
-    </nav>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levin Mwange — IT Support Engineer &amp; Web Developer · Nairobi, Kenya</title>
+  <meta name="description" content="Levin Mwange is a Nairobi-based ITIL-certified IT Support Engineer and web developer, experienced in Microsoft 365, Active Directory, SAP, ServiceNow and enterprise hardware support." />
+  <meta name="author" content="Levin Mwange" />
+  <meta name="theme-color" content="#0a0d12" />
 
+  <!-- Social sharing (replace the image with your live absolute URL once deployed) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Levin Mwange — IT Support Engineer &amp; Web Developer" />
+  <meta property="og:description" content="ITIL-certified IT Support Engineer and web developer based in Nairobi, Kenya." />
+  <meta property="og:image" content="images/2.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Levin Mwange",
+    "jobTitle": "IT Support Engineer & Web Developer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
+    "email": "mailto:levinmwange10@gmail.com",
+    "sameAs": [
+      "https://github.com/levin1499",
+      "https://www.linkedin.com/in/levin-mwange-53289739b/",
+      "https://x.com/leevine738036",
+      "https://www.instagram.com/le.vin.m/"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <style>
+    /* ============ DESIGN TOKENS ============ */
+    :root {
+      --bg: #0a0d12;
+      --bg-alt: #0e131a;
+      --surface: #131a23;
+      --surface-2: #1a2330;
+      --text: #eaf0f7;
+      --muted: #93a3b5;
+      --faint: #5b6b7d;
+      --accent: #22d3ee;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(34, 211, 238, 0.12);
+      --on-accent: #04222a;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --font: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --max: 1180px;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --bg-alt: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f1722;
+      --muted: #52606f;
+      --faint: #8493a3;
+      --accent: #0891b2;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(8, 145, 178, 0.1);
+      --on-accent: #ffffff;
+      --border: rgba(15, 23, 34, 0.1);
+      --shadow: 0 20px 50px rgba(15, 23, 34, 0.12);
+    }
+
+    /* ============ BASE ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 1.0625rem;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+
+    .container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+    section { padding: 6.5rem 0; position: relative; }
+    .alt { background: var(--bg-alt); }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -4rem; z-index: 300;
+      background: var(--accent); color: var(--on-accent);
+      padding: .6rem 1rem; border-radius: 8px; font-weight: 600;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 200;
+    }
+
+    /* ============ TYPOGRAPHY HELPERS ============ */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .7rem;
+      font-family: var(--mono); font-size: .8rem; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+    .title {
+      font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700;
+      line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { color: var(--muted); max-width: 60ch; }
+    .section-head { margin-bottom: 3.5rem; }
+    .section-head.center { text-align: center; }
+    .section-head.center .lead { margin-inline: auto; }
+
+    /* ============ BUTTONS ============ */
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .9rem 1.7rem; border-radius: 12px; font-weight: 500;
+      font-size: .98rem; border: 1px solid transparent; cursor: pointer;
+      font-family: inherit; transition: transform .25s, box-shadow .25s, background .25s, border-color .25s, color .25s;
+    }
+    .btn-primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 40%, transparent); }
+    .btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ============ NAVBAR ============ */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 150;
+      transition: background .3s, border-color .3s, backdrop-filter .3s;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: .4rem; }
+    .nav-links a {
+      padding: .5rem .9rem; border-radius: 8px; color: var(--muted);
+      font-size: .95rem; transition: color .2s, background .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface); }
+    .nav-links a.active { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: .6rem; }
+    .icon-btn {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; font-size: 1.25rem; transition: border-color .2s, color .2s;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-toggle { display: none; }
+
+    /* ============ HERO ============ */
+    #home { padding: 9rem 0 5rem; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+    #home::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(600px 400px at 85% 15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+        radial-gradient(500px 400px at 5% 90%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%);
+    }
+    #home::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+    .badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-size: .85rem; color: var(--muted); margin-bottom: 1.6rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .hero-title {
+      font-size: clamp(2.6rem, 6.5vw, 4.8rem); line-height: 1.04;
+      font-weight: 700; letter-spacing: -0.03em;
+    }
+    .hero-role { margin-top: 1.1rem; font-family: var(--mono); font-size: 1.05rem; color: var(--muted); min-height: 1.8em; }
+    .hero-role .typed { color: var(--accent); }
+    .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-desc { margin: 1.6rem 0 2.2rem; color: var(--muted); max-width: 52ch; font-size: 1.15rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero-socials { display: flex; gap: .6rem; margin-top: 2.4rem; }
+    .hero-socials a {
+      width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-size: 1.3rem; transition: all .25s;
+    }
+    .hero-socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+    .hero-visual { position: relative; justify-self: center; width: min(100%, 400px); }
+    .photo-frame {
+      position: relative; aspect-ratio: 4/5; border-radius: 28px; padding: 3px;
+      background: linear-gradient(145deg, var(--accent), transparent 45%, var(--accent-2));
+    }
+    .photo-frame .photo { width: 100%; height: 100%; border-radius: 25px; overflow: hidden; background: var(--surface); }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .float-card {
+      position: absolute; display: flex; align-items: center; gap: .8rem;
+      padding: .8rem 1.1rem; border-radius: 14px; background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px); border: 1px solid var(--border); box-shadow: var(--shadow);
+      animation: float 6s ease-in-out infinite;
+    }
+    .float-card i { font-size: 1.6rem; color: var(--accent); }
+    .float-card strong { display: block; font-size: 1.3rem; line-height: 1; }
+    .float-card small { color: var(--muted); font-size: .78rem; font-family: var(--mono); }
+    .float-card.one { top: 8%; right: -9%; }
+    .float-card.two { bottom: 10%; left: -9%; animation-delay: -3s; }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+
+    /* ============ TECH MARQUEE ============ */
+    .marquee { padding: 1.4rem 0; border-block: 1px solid var(--border); background: var(--bg-alt); overflow: hidden; }
+    .marquee-track { display: flex; gap: 3rem; width: max-content; animation: scroll 28s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee span { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--mono); font-size: .9rem; color: var(--muted); white-space: nowrap; }
+    .marquee i { color: var(--accent); font-size: 1.3rem; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ============ ABOUT ============ */
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 5rem; align-items: center; }
+    .about-media { position: relative; }
+    .about-main { aspect-ratio: 4/5; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); }
+    .about-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-accent {
+      position: absolute; right: -1.5rem; bottom: -1.5rem; width: 38%; aspect-ratio: 1;
+      border-radius: 18px; overflow: hidden; border: 4px solid var(--bg-alt); box-shadow: var(--shadow);
+    }
+    .about-accent img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.2rem 0; }
+    .stat {
+      padding: 1.4rem 1rem; text-align: center; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--border); transition: transform .25s, border-color .25s;
+    }
+    .stat:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .stat b { display: block; font-size: 2.3rem; font-weight: 700; line-height: 1; color: var(--accent); }
+    .stat span { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+    /* ============ SKILLS ============ */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; }
+    .skill-card {
+      padding: 1.8rem; border-radius: var(--radius); background: var(--surface);
+      border: 1px solid var(--border); transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .skill-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: var(--shadow); }
+    .skill-icon {
+      width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px;
+      background: var(--accent-soft); color: var(--accent); font-size: 1.7rem; margin-bottom: 1.1rem;
+    }
+    .skill-card h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+    .skill-card p { color: var(--muted); font-size: .95rem; }
+
+    /* ============ EXPERIENCE (timeline) ============ */
+    .timeline { position: relative; max-width: 820px; margin-inline: auto; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2), transparent); }
+    .tl-item { position: relative; margin-bottom: 1.8rem; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -2rem; top: 1.8rem; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--accent);
+    }
+    .alt .tl-item::before { background: var(--bg-alt); }
+    .tl-card { padding: 1.8rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); transition: border-color .3s, transform .3s; }
+    .tl-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateX(4px); }
+    .tl-date { font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+    .tl-card h3 { font-size: 1.3rem; margin: .3rem 0 .1rem; }
+    .tl-company { color: var(--muted); font-size: .95rem; margin-bottom: .9rem; }
+    .tl-card ul { color: var(--muted); font-size: .98rem; padding-left: 1.1rem; list-style: disc; }
+    .tl-card li { margin-bottom: .35rem; }
+    .tl-card li::marker { color: var(--accent); }
+
+    /* ============ EDUCATION & CERTIFICATIONS ============ */
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; }
+    .edu-card { padding: 2rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); transition: transform .3s, border-color .3s; position: relative; overflow: hidden; }
+    .edu-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+    .edu-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+    .edu-card:hover::before { transform: scaleX(1); }
+    .edu-card .skill-icon { margin-bottom: 1.2rem; }
+    .edu-date { font-family: var(--mono); font-size: .78rem; color: var(--accent); }
+    .edu-card h3 { font-size: 1.2rem; margin: .3rem 0; }
+    .edu-card p { color: var(--muted); font-size: .95rem; }
+    .status { display:inline-block; margin-top:.8rem; font-family:var(--mono); font-size:.72rem; padding:.25rem .65rem; border-radius:999px; background:var(--accent-soft); color:var(--accent); }
+    .status.live::before { content:''; display:inline-block; width:6px; height:6px; margin-right:.4rem; border-radius:50%; background:#22c55e; animation:pulse 2s infinite; }
+
+    /* ============ PROJECTS ============ */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+    .project { border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform .35s, box-shadow .35s, border-color .35s; display: flex; flex-direction: column; }
+    .project:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .project-thumb { aspect-ratio: 16/10; overflow: hidden; background: var(--surface-2); }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .project:hover .project-thumb img { transform: scale(1.06); }
+    .project-body { padding: 1.6rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
+    .project-body h3 { font-size: 1.35rem; }
+    .project-body p { color: var(--muted); font-size: .97rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag { font-family: var(--mono); font-size: .72rem; padding: .25rem .65rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .project-links { display: flex; gap: .8rem; margin-top: auto; padding-top: .8rem; }
+    .project-links a { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+    .project-links a:hover { color: var(--accent); }
+
+    /* ============ SERVICES ============ */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; }
+    .service { padding: 2rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 1rem; transition: transform .3s, border-color .3s, box-shadow .3s; }
+    .service:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: var(--shadow); }
+    .service-num { font-family: var(--mono); color: var(--faint); font-size: .85rem; }
+    .service:hover .skill-icon { background: var(--accent); color: var(--on-accent); }
+    .service h3 { font-size: 1.3rem; }
+    .service p { color: var(--muted); font-size: .97rem; }
+    .service .more { margin-top: auto; display: inline-flex; align-items: center; gap: .4rem; color: var(--accent); font-weight: 500; font-size: .93rem; }
+    .service:hover .more i { transform: translateX(4px); }
+    .service .more i { transition: transform .25s; }
+
+    /* ============ CONTACT ============ */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: start; }
+    .contact-list { display: grid; gap: 1rem; margin: 2rem 0; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); transition: border-color .25s, transform .25s; }
+    a.contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
+    .contact-item i { font-size: 1.5rem; color: var(--accent); }
+    .contact-item small { display: block; font-family: var(--mono); font-size: .72rem; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; }
+    .contact-item span { word-break: break-word; }
+    form.card { padding: 2rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); display: grid; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .field { display: grid; gap: .45rem; }
+    .field label { font-size: .85rem; color: var(--muted); font-weight: 500; }
+    .field input, .field textarea {
+      width: 100%; padding: .9rem 1rem; border-radius: 10px; font: inherit; font-size: 1rem;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border); transition: border-color .2s, box-shadow .2s;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .field textarea { min-height: 150px; resize: vertical; }
+    .form-note { font-size: .85rem; color: var(--faint); }
+    .form-status { font-size: .9rem; color: var(--accent); min-height: 1.2em; }
+
+    /* ============ FOOTER ============ */
+    footer { border-top: 1px solid var(--border); padding: 2.2rem 0; background: var(--bg-alt); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    footer p { color: var(--muted); font-size: .9rem; }
+
+    /* ============ REVEAL ANIMATION ============ */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { order: -1; width: min(100%, 300px); }
+      .float-card.one { right: -4%; } .float-card.two { left: -4%; }
+      .about-media { max-width: 420px; margin-inline: auto; }
+      .projects-grid { grid-template-columns: 1fr; }
+      #home { padding-top: 7.5rem; }
+    }
+    @media (max-width: 820px) {
+      .menu-toggle { display: grid; }
+      .nav-links {
+        position: fixed; inset: 72px 0 auto 0; flex-direction: column; align-items: stretch; gap: .2rem;
+        padding: 1rem 1.25rem 1.5rem; background: var(--bg); border-bottom: 1px solid var(--border);
+        transform: translateY(-120%); opacity: 0; visibility: hidden; transition: transform .35s, opacity .3s, visibility .3s;
+      }
+      .nav-links.open { transform: none; opacity: 1; visibility: visible; }
+      .nav-links a { padding: .9rem 1rem; font-size: 1.05rem; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 4.5rem 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats { gap: .6rem; }
+      .stat b { font-size: 1.8rem; }
+      .float-card { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Levin Mwange — home">LM<span>.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme"><i class="bx bx-sun"></i></button>
+        <a href="#contact" class="btn btn-primary" style="padding:.65rem 1.2rem">Hire me</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i class="bx bx-menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
     <!-- HERO -->
-    <section id="home">
-      <div class="hero-content">
-        <div class="hero-badge">Available for work</div>
-        <p class="hero-sub">Hello, I'm</p>
-        <h1 class="hero-name">Levin<span class="accent">Mwange</span></h1>
-        <div class="hero-role"><span>Software Developer</span></div>
-        <p class="hero-desc">
-          Goal-oriented developer crafting elegant digital experiences — from
-          pixel-perfect interfaces to solid backend architecture.
-        </p>
-        <div class="hero-actions">
-          <a href="#portfolio" class="btn-primary"
-            ><i class="bx bx-briefcase"></i> View My Work</a
-          >
-          <a href="#" class="btn-outline"
-            ><i class="bx bx-download"></i> Download CV</a
-          >
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-img-wrap">
-          <div class="hero-img-inner">
-            <img src="images/2.jpg" alt="Levin Mwange" />
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="dot"></span> Open to new opportunities</div>
+          <h1 class="hero-title">Hi, I'm <span class="gradient-text">Levin Mwange</span></h1>
+          <p class="hero-role">I deliver <span class="typed" id="typed"></span><span class="cursor"></span></p>
+          <p class="hero-desc">
+            ITIL-certified IT Support Engineer in Nairobi with a Computer Science
+            degree. I keep workstations, networks and enterprise apps running for
+            corporate and international organisations, and I build clean web
+            experiences on the side.
+          </p>
+          <div class="hero-actions">
+            <a href="#experience" class="btn btn-primary"><i class="bx bx-briefcase"></i> View my experience</a>
+            <!-- TODO: put your CV PDF at assets/Levin-Mwange-CV.pdf -->
+            <a href="assets/Levin-Mwange-CV.pdf" class="btn btn-ghost" download><i class="bx bx-download"></i> Download CV</a>
           </div>
-          <div class="stat-card">
-            <i class="bx bx-code-alt"></i>
-            <div>
-              <div class="stat-num">2+</div>
-              <div class="stat-label">Years exp.</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <i class="bx bx-folder-open"></i>
-            <div>
-              <div class="stat-num">4+</div>
-              <div class="stat-label">Projects done</div>
-            </div>
+          <div class="hero-socials">
+            <a href="https://github.com/levin1499" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="bx bxl-github"></i></a>
+            <a href="https://www.linkedin.com/in/levin-mwange-53289739b/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="bx bxl-linkedin"></i></a>
+            <a href="https://x.com/leevine738036" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer"><i class="bx bxl-twitter"></i></a>
+            <a href="https://www.instagram.com/le.vin.m/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="bx bxl-instagram"></i></a>
           </div>
         </div>
-      </div>
 
-      <div class="hero-socials">
-        <a href="https://github.com/levin1499"><i class="bx bxl-github"></i></a>
-        <a href="https://www.linkedin.com/in/levin-mwange-53289739b/"
-          ><i class="bx bxl-linkedin"></i
-        ></a>
-        <a href="https://x.com/leevine738036"><i class="bx bxl-twitter"></i></a>
-        <a href="https://www.instagram.com/le.vin.m/"
-          ><i class="bx bxl-instagram"></i
-        ></a>
+        <div class="hero-visual">
+          <div class="photo-frame">
+            <div class="photo"><img src="images/2.jpg" alt="Portrait of Levin Mwange" width="400" height="500" /></div>
+          </div>
+          <div class="float-card one"><i class="bx bx-support"></i><div><strong>3</strong><small>Roles held</small></div></div>
+          <div class="float-card two"><i class="bx bx-folder-open"></i><div><strong>4+</strong><small>Web projects</small></div></div>
+        </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="about-img-wrap reveal">
-        <div class="about-img-main">
-          <img src="images/3.jpg" alt="About Levin" />
-        </div>
-        <div class="about-img-accent">
-          <img src="images/2.jpg" alt="Levin" />
-        </div>
-        <div class="about-badge">Open to work</div>
+    <!-- TECH MARQUEE -->
+    <div class="marquee" aria-label="Technologies I work with">
+      <div class="marquee-track" id="marqueeTrack">
+        <span><i class="bx bxl-microsoft"></i> Microsoft 365</span>
+        <span><i class="bx bx-server"></i> Active Directory</span>
+        <span><i class="bx bx-cog"></i> SAP &amp; Apogee ERP</span>
+        <span><i class="bx bx-support"></i> ServiceNow</span>
+        <span><i class="bx bx-chip"></i> Hardware Support</span>
+        <span><i class="bx bxl-javascript"></i> JavaScript</span>
+        <span><i class="bx bxl-react"></i> React</span>
+        <span><i class="bx bx-shield-quarter"></i> Cybersecurity</span>
       </div>
-      <div class="about-text reveal">
-        <div class="section-eyebrow">About Me</div>
-        <h2 class="section-title">Building with<br /><span>purpose</span></h2>
-        <p>
-          I'm a diligent, goal-oriented developer with a strong academic
-          background in Computer Science and IT. I value both practical and
-          theoretical knowledge — demonstrated by my interests in network
-          security and mobile app development.
-        </p>
-        <p>
-          My final year project involves building a mobile app with React,
-          highlighting my passion for seamless user interaction and solid
-          backend functionality.
-        </p>
-        <div class="about-stats">
-          <div class="astat">
-            <div class="astat-num">2+</div>
-            <div class="astat-label">Years exp.</div>
-          </div>
-          <div class="astat">
-            <div class="astat-num">4+</div>
-            <div class="astat-label">Projects</div>
-          </div>
-          <div class="astat">
-            <div class="astat-num">3</div>
-            <div class="astat-label">Certifications</div>
-          </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="alt">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-main"><img src="images/3.jpg" alt="Levin Mwange at work" loading="lazy" /></div>
+          <div class="about-accent"><img src="images/2.jpg" alt="" loading="lazy" /></div>
         </div>
-        <a href="#" class="btn-primary"
-          ><i class="bx bx-download"></i> Download CV</a
-        >
+        <div class="about-text reveal">
+          <div class="eyebrow">About me</div>
+          <h2 class="title">Support by trade, <span class="gradient-text">developer by passion</span></h2>
+          <p>
+            I'm an ITIL-certified IT Support Engineer with a BSc in Computer Science
+            &amp; IT. My work has taken me from a corporate environment to an
+            international organisation and a range of financial and hospitality
+            clients.
+          </p>
+          <p>
+            I'm quick at troubleshooting and I support enterprise tools such as SAP,
+            Apogee ERP and Microsoft 365. Outside support work I build websites and
+            mobile apps, and I'm currently studying for the Google Cybersecurity
+            Professional Certificate.
+          </p>
+          <div class="stats">
+            <div class="stat"><b>2+</b><span>Years exp.</span></div>
+            <div class="stat"><b>3</b><span>Roles held</span></div>
+            <div class="stat"><b>4+</b><span>Web projects</span></div>
+          </div>
+          <a href="assets/Levin-Mwange-CV.pdf" class="btn btn-primary" download><i class="bx bx-download"></i> Download CV</a>
+        </div>
       </div>
     </section>
 
     <!-- SKILLS -->
     <section id="skills">
-      <div class="skills-header reveal">
-        <div class="section-eyebrow">What I Know</div>
-        <h2 class="section-title">My <span>Skills</span></h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-card reveal">
-          <i class="bx bxl-html5"></i>
-          <h4>HTML5</h4>
-          <p>
-            Semantic markup, accessibility, and structured web content
-            foundations.
-          </p>
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">What I know</div>
+          <h2 class="title">Skills &amp; <span class="gradient-text">Toolkit</span></h2>
+          <p class="lead">The tools and technologies I use to keep people productive and ideas moving.</p>
         </div>
-        <div class="skill-card reveal">
-          <i class="bx bxl-css3"></i>
-          <h4>CSS3</h4>
-          <p>
-            Modern layouts, animations, responsive design, and visual polish.
-          </p>
-        </div>
-        <div class="skill-card reveal">
-          <i class="bx bxl-javascript"></i>
-          <h4>JavaScript</h4>
-          <p>
-            Dynamic interactivity, DOM manipulation, and modern ES6+ features.
-          </p>
-        </div>
-        <div class="skill-card reveal">
-          <i class="bx bxl-react"></i>
-          <h4>React</h4>
-          <p>
-            Component-based UIs and mobile app development with React Native.
-          </p>
-        </div>
-        <div class="skill-card reveal">
-          <i class="bx bx-shield-quarter"></i>
-          <h4>Network Security</h4>
-          <p>
-            Understanding of secure architectures, protocols, and
-            vulnerabilities.
-          </p>
-        </div>
-        <div class="skill-card reveal">
-          <i class="bx bxl-git"></i>
-          <h4>Git & GitHub</h4>
-          <p>
-            Version control, branching strategies, and collaborative
-            development.
-          </p>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><div class="skill-icon"><i class="bx bx-support"></i></div><h3>IT Support</h3><p>Desktop and laptop troubleshooting, OS installation and recovery, and peripheral support.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><i class="bx bxl-microsoft"></i></div><h3>Microsoft 365 &amp; AD</h3><p>Teams, Outlook and Office support, plus user and identity management in Active Directory and Intune.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><i class="bx bx-cog"></i></div><h3>Enterprise Apps</h3><p>First-line support for SAP and Apogee ERP.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><i class="bx bx-task"></i></div><h3>ITSM &amp; Ticketing</h3><p>ServiceNow and iNeed, with ITIL-aligned incident handling.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><i class="bx bx-chip"></i></div><h3>Hardware &amp; Printers</h3><p>HP, Dell and Lenovo devices, Kyocera, HP and Epson printers, and preventive maintenance.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><i class="bx bx-code-alt"></i></div><h3>Web Development</h3><p>HTML5, CSS3, JavaScript and React.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><i class="bx bx-shield-quarter"></i></div><h3>Cybersecurity</h3><p>Security best practice for users, with the Google Cybersecurity certificate in progress.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon"><i class="bx bxl-tux"></i></div><h3>Windows &amp; Linux</h3><p>Day-to-day administration and troubleshooting on both.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="exp-sticky reveal">
-        <div class="section-eyebrow">Career Path</div>
-        <h2 class="section-title">Work<br /><span>Experience</span></h2>
-        <p
-          style="
-            font-size: 1.6rem;
-            color: var(--muted2);
-            line-height: 1.8;
-            margin-top: 2rem;
-          "
-        >
-          A track record of building real-world solutions and growing through
-          hands-on experience.
-        </p>
-      </div>
-      <div class="exp-list">
-        <div class="exp-card reveal">
-          <div class="exp-date">2023 – Present</div>
-          <div class="exp-title">Frontend Developer</div>
-          <div class="exp-company">CompuTech</div>
-          <p class="exp-desc">
-            Building responsive, performant web interfaces with a focus on clean
-            code, scalable UI components, and excellent user experience across
-            devices.
-          </p>
+    <!-- EXPERIENCE + EDUCATION -->
+    <section id="experience" class="alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Career path</div>
+          <h2 class="title">Work <span class="gradient-text">Experience</span></h2>
+          <p class="lead">Hands-on experience supporting people, systems and hardware across corporate, international and financial environments.</p>
         </div>
-        <div class="exp-card reveal">
-          <div class="exp-date">2023 – Present</div>
-          <div class="exp-title">Frontend Developer</div>
-          <div class="exp-company">CompuTech</div>
-          <p class="exp-desc">
-            Collaborating with cross-functional teams to develop design systems,
-            implement features, and maintain code quality standards.
-          </p>
+        <div class="timeline">
+          <div class="tl-item reveal"><div class="tl-card">
+            <div class="tl-date">March 2026 — Present</div>
+            <h3>IT Support Engineer</h3>
+            <div class="tl-company">L'Oréal (East Africa)</div>
+            <ul>
+              <li>Provide on-site IT support to keep workstations, network connectivity and user productivity running.</li>
+              <li>Support enterprise applications including SAP and Apogee ERP.</li>
+              <li>Troubleshoot Microsoft 365 issues across Teams, Outlook and Office apps.</li>
+              <li>Handle user and identity management in Microsoft Active Directory.</li>
+            </ul>
+          </div></div>
+          <div class="tl-item reveal"><div class="tl-card">
+            <div class="tl-date">October 2025 — February 2026</div>
+            <h3>IT Support Engineer</h3>
+            <div class="tl-company">UNON ICTS, United Nations Office at Nairobi</div>
+            <ul>
+              <li>Gave frontline technical support to a diverse, multicultural user base.</li>
+              <li>Resolved hardware, software and network tickets in enterprise support systems, keeping downtime low.</li>
+              <li>Guided users on IT security and software best practice.</li>
+            </ul>
+          </div></div>
+          <div class="tl-item reveal"><div class="tl-card">
+            <div class="tl-date">January 2025 — September 2025</div>
+            <h3>Hardware Field Support Engineer</h3>
+            <div class="tl-company">Computech Limited</div>
+            <ul>
+              <li>Maintained, repaired and serviced enterprise IT hardware for contracted clients in banking, hospitality and retail.</li>
+              <li>Kept all servicing within agreed SLAs.</li>
+              <li>Diagnosed equipment failures, managed spare-parts inventory and ran preventive maintenance.</li>
+            </ul>
+          </div></div>
         </div>
-        <div class="exp-card reveal">
-          <div class="exp-date">2022 – 2023</div>
-          <div class="exp-title">Attachee (IT Intern)</div>
-          <div class="exp-company">Kipchekwen CYDC</div>
-          <p class="exp-desc">
-            Gained hands-on experience in IT support, computer lab management,
-            and practical application of academic knowledge in a professional
-            environment.
-          </p>
+
+        <div class="section-head center reveal" style="margin-top:6rem">
+          <div class="eyebrow">Academic background</div>
+          <h2 class="title">Education &amp; <span class="gradient-text">Certifications</span></h2>
+        </div>
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <div class="skill-icon"><i class="bx bx-badge-check"></i></div>
+            <div class="edu-date">Valid July 2026 — July 2029</div>
+            <h3>ITIL Certification</h3>
+            <p>IT service management</p>
+            <span class="status">Certified</span>
+          </article>
+          <article class="edu-card reveal">
+            <div class="skill-icon"><i class="bx bx-shield-quarter"></i></div>
+            <div class="edu-date">In progress</div>
+            <h3>Google Cybersecurity Professional Certificate</h3>
+            <p>Google</p>
+            <span class="status live">Currently studying</span>
+          </article>
+          <article class="edu-card reveal">
+            <div class="skill-icon"><i class="bx bxs-graduation"></i></div>
+            <div class="edu-date">January 2021 — December 2025</div>
+            <h3>BSc Computer Science &amp; IT</h3>
+            <p>The East African University, Nairobi</p>
+          </article>
+          <article class="edu-card reveal">
+            <div class="skill-icon"><i class="bx bx-code-block"></i></div>
+            <div class="edu-date">July — October 2023</div>
+            <h3>Web Development Bootcamp</h3>
+            <p>Moringa School</p>
+          </article>
+          <article class="edu-card reveal">
+            <div class="skill-icon"><i class="bx bx-badge-check"></i></div>
+            <div class="edu-date">September 2024 — Present</div>
+            <h3>Junior Developer Certification</h3>
+            <p>W3Schools</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section id="education">
-      <div class="edu-header reveal">
-        <div class="section-eyebrow">Academic Background</div>
-        <h2 class="section-title">My <span>Education</span></h2>
-      </div>
-      <div class="edu-grid">
-        <div class="edu-card reveal">
-          <div class="edu-icon"><i class="bx bxs-graduation"></i></div>
-          <div class="edu-date">2020 – 2024</div>
-          <div class="edu-degree">BSc Computer Science & IT</div>
-          <div class="edu-school">The East African University</div>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Selected work</div>
+          <h2 class="title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="lead">Websites I've designed and built outside my support work.</p>
         </div>
-        <div class="edu-card reveal">
-          <div class="edu-icon"><i class="bx bx-code-block"></i></div>
-          <div class="edu-date">July – October 2023</div>
-          <div class="edu-degree">Web Development Bootcamp</div>
-          <div class="edu-school">Moringa School</div>
-        </div>
-        <div class="edu-card reveal">
-          <div class="edu-icon"><i class="bx bx-badge-check"></i></div>
-          <div class="edu-date">September 2024 – Present</div>
-          <div class="edu-degree">Junior Developer Certification</div>
-          <div class="edu-school">W3Schools</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO -->
-    <section id="portfolio">
-      <div class="portfolio-header reveal">
-        <div class="section-eyebrow">Selected Work</div>
-        <h2 class="section-title">My <span>Projects</span></h2>
-      </div>
-      <div class="portfolio-grid">
-        <div class="project-card reveal">
-          <img src="images/work 1 levin book.png" alt="Levin Book Project" />
-          <div class="project-overlay">
-            <span class="project-tag">HTML5 · CSS3 · JavaScript</span>
-            <div class="project-name">Levin Book</div>
-            <p class="project-desc">
-              A modern five-star hotel booking website with smooth interactions
-              and responsive design.
-            </p>
-            <div class="project-links">
-              <a href="#"><i class="bx bx-link-external"></i> Preview</a>
-              <a href="#"><i class="bx bxl-github"></i> GitHub</a>
+        <div class="projects-grid">
+          <!-- TODO: replace "#" in Live demo links with deployed URLs, and each Source link with the repo URL -->
+          <article class="project reveal">
+            <div class="project-thumb"><img src="images/work%201%20levin%20book.png" alt="Screenshot of the Levin Book hotel booking website" loading="lazy" /></div>
+            <div class="project-body">
+              <h3>Levin Book</h3>
+              <p>A modern five-star hotel booking website with smooth interactions and responsive design.</p>
+              <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+              <div class="project-links">
+                <a href="#"><i class="bx bx-link-external"></i> Live demo</a>
+                <a href="https://github.com/levin1499" target="_blank" rel="noopener noreferrer"><i class="bx bxl-github"></i> Source</a>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="project-card reveal">
-          <img
-            src="images/work 3 golden gates hotel.png"
-            alt="Golden Gates Hotel"
-          />
-          <div class="project-overlay">
-            <span class="project-tag">HTML5 · CSS3 · JavaScript</span>
-            <div class="project-name">Golden Gates Hotel</div>
-            <p class="project-desc">
-              Premium hospitality web experience — elegant visuals and seamless
-              user journey.
-            </p>
-            <div class="project-links">
-              <a href="#"><i class="bx bx-link-external"></i> Preview</a>
-              <a href="#"><i class="bx bxl-github"></i> GitHub</a>
+          </article>
+          <article class="project reveal">
+            <div class="project-thumb"><img src="images/work%203%20golden%20gates%20hotel.png" alt="Screenshot of the Golden Gates Hotel website" loading="lazy" /></div>
+            <div class="project-body">
+              <h3>Golden Gates Hotel</h3>
+              <p>Premium hospitality experience with elegant visuals and a seamless user journey.</p>
+              <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+              <div class="project-links">
+                <a href="#"><i class="bx bx-link-external"></i> Live demo</a>
+                <a href="https://github.com/levin1499" target="_blank" rel="noopener noreferrer"><i class="bx bxl-github"></i> Source</a>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="project-card reveal">
-          <img src="images/work 5 levin arts.png" alt="Levin Arts" />
-          <div class="project-overlay">
-            <span class="project-tag">HTML5 · CSS3 · JavaScript</span>
-            <div class="project-name">Levin Arts</div>
-            <p class="project-desc">
-              Creative portfolio showcase combining dynamic UI with artistic
-              visual presentation.
-            </p>
-            <div class="project-links">
-              <a href="#"><i class="bx bx-link-external"></i> Preview</a>
-              <a href="#"><i class="bx bxl-github"></i> GitHub</a>
+          </article>
+          <article class="project reveal">
+            <div class="project-thumb"><img src="images/work%205%20levin%20arts.png" alt="Screenshot of the Levin Arts portfolio website" loading="lazy" /></div>
+            <div class="project-body">
+              <h3>Levin Arts</h3>
+              <p>Creative portfolio showcase combining dynamic UI with artistic presentation.</p>
+              <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+              <div class="project-links">
+                <a href="#"><i class="bx bx-link-external"></i> Live demo</a>
+                <a href="https://github.com/levin1499" target="_blank" rel="noopener noreferrer"><i class="bx bxl-github"></i> Source</a>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="project-card reveal">
-          <img src="images/work 2 hotel.png" alt="Hotel Project" />
-          <div class="project-overlay">
-            <span class="project-tag">HTML5 · CSS3 · JavaScript</span>
-            <div class="project-name">Boutique Hotel</div>
-            <p class="project-desc">
-              Boutique hotel site focused on visual storytelling and an
-              immersive guest experience.
-            </p>
-            <div class="project-links">
-              <a href="#"><i class="bx bx-link-external"></i> Preview</a>
-              <a href="#"><i class="bx bxl-github"></i> GitHub</a>
+          </article>
+          <article class="project reveal">
+            <div class="project-thumb"><img src="images/work%202%20hotel.png" alt="Screenshot of the Boutique Hotel website" loading="lazy" /></div>
+            <div class="project-body">
+              <h3>Boutique Hotel</h3>
+              <p>Boutique hotel site focused on visual storytelling and an immersive guest experience.</p>
+              <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+              <div class="project-links">
+                <a href="#"><i class="bx bx-link-external"></i> Live demo</a>
+                <a href="https://github.com/levin1499" target="_blank" rel="noopener noreferrer"><i class="bx bxl-github"></i> Source</a>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section id="services">
-      <div class="services-header reveal">
-        <div class="section-eyebrow">What I Offer</div>
-        <h2 class="section-title">My <span>Services</span></h2>
-      </div>
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <div class="service-num">01</div>
-          <div class="service-icon-wrap"><i class="bx bx-code-alt"></i></div>
-          <div class="service-title">Web Development</div>
-          <p class="service-desc">
-            Fast, responsive, and accessible websites built from the ground up —
-            tailored precisely to your goals and brand.
-          </p>
-          <a href="#contact" class="service-arrow"
-            >Get started <i class="bx bx-right-arrow-alt"></i
-          ></a>
+    <section id="services" class="alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">What I offer</div>
+          <h2 class="title">How I can <span class="gradient-text">help</span></h2>
+          <p class="lead">From keeping your devices running to building your next website.</p>
         </div>
-        <div class="service-card reveal">
-          <div class="service-num">02</div>
-          <div class="service-icon-wrap"><i class="bx bx-palette"></i></div>
-          <div class="service-title">Web Design</div>
-          <p class="service-desc">
-            Clean, modern interfaces designed to convert visitors into users —
-            balancing aesthetics with usability.
-          </p>
-          <a href="#contact" class="service-arrow"
-            >Get started <i class="bx bx-right-arrow-alt"></i
-          ></a>
-        </div>
-        <div class="service-card reveal">
-          <div class="service-num">03</div>
-          <div class="service-icon-wrap">
-            <i class="bx bxs-video-recording"></i>
-          </div>
-          <div class="service-title">Video Editing</div>
-          <p class="service-desc">
-            Professional editing for brand content, events, and social media —
-            polished, engaging, and on-message.
-          </p>
-          <a href="#contact" class="service-arrow"
-            >Get started <i class="bx bx-right-arrow-alt"></i
-          ></a>
-        </div>
-        <div class="service-card reveal">
-          <div class="service-num">04</div>
-          <div class="service-icon-wrap"><i class="bx bxs-camera"></i></div>
-          <div class="service-title">Photography</div>
-          <p class="service-desc">
-            Capturing moments with a creative eye — portraits, events, and
-            commercial photography that tells your story.
-          </p>
-          <a href="#contact" class="service-arrow"
-            >Get started <i class="bx bx-right-arrow-alt"></i
-          ></a>
+        <div class="services-grid">
+          <article class="service reveal"><span class="service-num">01</span><div class="skill-icon"><i class="bx bx-support"></i></div><h3>IT Support</h3><p>Troubleshooting, Microsoft 365 and Active Directory support, and ticket resolution against SLAs.</p><a href="#contact" class="more">Get started <i class="bx bx-right-arrow-alt"></i></a></article>
+          <article class="service reveal"><span class="service-num">02</span><div class="skill-icon"><i class="bx bx-chip"></i></div><h3>Hardware Maintenance</h3><p>Servicing and repair of laptops, desktops and printers, plus preventive maintenance.</p><a href="#contact" class="more">Get started <i class="bx bx-right-arrow-alt"></i></a></article>
+          <article class="service reveal"><span class="service-num">03</span><div class="skill-icon"><i class="bx bx-code-alt"></i></div><h3>Web Development</h3><p>Fast, responsive and accessible websites tailored to your goals.</p><a href="#contact" class="more">Get started <i class="bx bx-right-arrow-alt"></i></a></article>
+          <article class="service reveal"><span class="service-num">04</span><div class="skill-icon"><i class="bx bx-palette"></i></div><h3>Web Design</h3><p>Clean, modern interfaces that balance looks with usability.</p><a href="#contact" class="more">Get started <i class="bx bx-right-arrow-alt"></i></a></article>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact">
-      <div class="contact-inner">
-        <div class="contact-info reveal">
-          <div class="section-eyebrow">Get in Touch</div>
-          <h2 class="section-title">Let's work<br /><span>together</span></h2>
-          <p>
-            Have a project in mind? I'd love to hear about it. Send me a message
-            and let's create something great.
-          </p>
-          <div class="contact-details">
-            <div class="contact-detail">
-              <i class="bx bx-envelope"></i>
-              <div>
-                <div class="detail-label">Email</div>
-                <div class="detail-value">levinmwange10@gmail.com</div>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <i class="bx bx-phone"></i>
-              <div>
-                <div class="detail-label">Phone</div>
-                <div class="detail-value">+254 798 079 720</div>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <i class="bx bx-map"></i>
-              <div>
-                <div class="detail-label">Location</div>
-                <div class="detail-value">Nairobi, Kenya</div>
-              </div>
-            </div>
-          </div>
-          <div class="contact-socials">
-            <a href="https://github.com/levin1499"
-              ><i class="bx bxl-github"></i
-            ></a>
-            <a href="https://www.linkedin.com/in/levin-mwange-53289739b/"
-              ><i class="bx bxl-linkedin"></i
-            ></a>
-            <a href="https://x.com/leevine738036"
-              ><i class="bx bxl-twitter"></i
-            ></a>
-            <a href="https://www.instagram.com/le.vin.m/"
-              ><i class="bx bxl-instagram"></i
-            ></a>
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Get in touch</div>
+          <h2 class="title">Let's work <span class="gradient-text">together</span></h2>
+          <p class="lead">Have a project in mind or a role to fill? Send me a message and I'll get back to you.</p>
+          <div class="contact-list">
+            <a class="contact-item" href="mailto:levinmwange10@gmail.com"><i class="bx bx-envelope"></i><div><small>Email</small><span>levinmwange10@gmail.com</span></div></a>
+            <a class="contact-item" href="tel:+254798079720"><i class="bx bx-phone"></i><div><small>Phone</small><span>+254 798 079 720</span></div></a>
+            <div class="contact-item"><i class="bx bx-map"></i><div><small>Location</small><span>Nairobi, Kenya</span></div></div>
           </div>
         </div>
 
-        <form class="contact-form reveal" action="">
+        <form class="card reveal" id="contactForm" novalidate>
           <div class="form-row">
-            <div class="form-group">
-              <label>Full Name</label>
-              <input type="text" placeholder="levin mwange" required />
-            </div>
-            <div class="form-group">
-              <label>Email</label>
-              <input type="email" placeholder="levinmwange10@gmail.com" required />
-            </div>
+            <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required /></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required /></div>
           </div>
           <div class="form-row">
-            <div class="form-group">
-              <label>Phone</label>
-              <input type="tel" placeholder="+254 798 079 720" />
-            </div>
-            <div class="form-group">
-              <label>Subject</label>
-              <input type="text" placeholder="Project inquiry" required />
-            </div>
+            <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+254 ..." /></div>
+            <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="Project inquiry" required /></div>
           </div>
-          <div class="form-group">
-            <label>Message</label>
-            <textarea
-              placeholder="Tell me about your project..."
-              required
-            ></textarea>
-          </div>
-          <button type="submit" class="btn-primary btn-submit">
-            <i class="bx bx-send"></i> Send Message
-          </button>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea></div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start"><i class="bx bx-send"></i> Send message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form-note">This opens your email app with the message pre-filled.</p>
         </form>
       </div>
     </section>
+  </main>
 
-    <!-- FOOTER -->
-    <footer>
-      <div class="footer-logo">LM<span>.</span></div>
-      <p>© 2025 Levin Mwange</p>
-      <a href="#home" class="back-top"
-        ><i class="bx bx-up-arrow-alt"></i> Back to top</a
-      >
-    </footer>
-    <script src="/script.js"></script>
-  </body>
+  <footer>
+    <div class="container footer-inner">
+      <a href="#home" class="logo">LM<span>.</span></a>
+      <p>© <span id="year"></span> Levin Mwange. All rights reserved.</p>
+      <a href="#home" class="btn btn-ghost" style="padding:.5rem 1rem;font-size:.9rem"><i class="bx bx-up-arrow-alt"></i> Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var $ = function (s, c) { return (c || document).querySelector(s); };
+      var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Footer year
+      $('#year').textContent = new Date().getFullYear();
+
+      // Theme toggle (remembers choice)
+      var root = document.documentElement;
+      var themeBtn = $('#themeToggle');
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeBtn.innerHTML = t === 'dark' ? '<i class="bx bx-sun"></i>' : '<i class="bx bx-moon"></i>';
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      applyTheme(saved || 'dark');
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      // Mobile menu
+      var menuBtn = $('#menuToggle'), links = $('#navLinks');
+      function setMenu(open) {
+        links.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open);
+        menuBtn.innerHTML = open ? '<i class="bx bx-x"></i>' : '<i class="bx bx-menu"></i>';
+      }
+      menuBtn.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+      $$('a', links).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+      // Navbar style + progress bar
+      var nav = $('#nav'), bar = $('#progress');
+      function onScroll() {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Active nav link
+      var navAnchors = $$('.nav-links a');
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            navAnchors.forEach(function (a) {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      $$('main section[id]').forEach(function (s) { spy.observe(s); });
+
+      // Scroll reveal
+      var items = $$('.reveal');
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              var sibs = $$('.reveal', en.target.parentElement);
+              var idx = Math.max(0, sibs.indexOf(en.target));
+              en.target.style.transitionDelay = Math.min(idx, 5) * 70 + 'ms';
+              en.target.classList.add('visible');
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      // Duplicate marquee content for a seamless loop
+      var track = $('#marqueeTrack');
+      track.innerHTML += track.innerHTML;
+
+      // Typing effect
+      var words = ['reliable IT support', 'smooth Microsoft 365 operations', 'responsive websites', 'secure, well-run systems'];
+      var el = $('#typed'), w = 0, c = 0, del = false;
+      if (reduceMotion) { el.textContent = words[0]; }
+      else {
+        (function tick() {
+          var word = words[w];
+          el.textContent = word.slice(0, c);
+          if (!del && c === word.length) { del = true; return setTimeout(tick, 1600); }
+          if (del && c === 0) { del = false; w = (w + 1) % words.length; return setTimeout(tick, 350); }
+          c += del ? -1 : 1;
+          setTimeout(tick, del ? 35 : 70);
+        })();
+      }
+
+      // Contact form: opens a pre-filled email (no backend needed)
+      var form = $('#contactForm'), status = $('#formStatus');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        var d = new FormData(form);
+        var body = 'Name: ' + d.get('name') + '\nEmail: ' + d.get('email') +
+                   '\nPhone: ' + (d.get('phone') || '-') + '\n\n' + d.get('message');
+        window.location.href = 'mailto:levinmwange10@gmail.com?subject=' +
+          encodeURIComponent(d.get('subject')) + '&body=' + encodeURIComponent(body);
+        status.textContent = 'Opening your email app…';
+      });
+    })();
+  </script>
+</body>
 </html>
